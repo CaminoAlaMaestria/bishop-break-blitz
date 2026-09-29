@@ -14,7 +14,7 @@ const C = {
   column: "#9aa3ad", hole: "#2b1d16", plate: "#ffffff", rim: "#3f7fbf", gold: "#f2b321",
   player: "#2667c9", enemy: "#c7372f", text: "#3b2a20",
 };
-const DIRS: Dir[] = [{ x: -1, y: -1 }, { x: 1, y: -1 }, { x: -1, y: 1 }, { x: 1, y: 1 }];
+const DIRS: [Dir, Dir, Dir, Dir] = [{ x: -1, y: -1 }, { x: 1, y: -1 }, { x: -1, y: 1 }, { x: 1, y: 1 }];
 
 const isLight = (x: number, y: number) => (x + y) % 2 === 0;
 
