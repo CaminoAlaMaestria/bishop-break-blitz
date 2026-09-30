@@ -1,6 +1,37 @@
 // @ts-nocheck -- game loop uses dense array indexing
 import { useEffect, useRef, useState } from "react";
 
+function GameMark({ className = "" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 128 128" role="img" aria-label="Alfil azul rompiendo un plato en diagonal">
+      <defs>
+        <linearGradient id="mark-bg" x1="18" y1="112" x2="110" y2="16" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#F9C74F" /><stop offset="1" stopColor="#F9844A" />
+        </linearGradient>
+        <linearGradient id="mark-bishop" x1="31" y1="94" x2="77" y2="31" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#174EA6" /><stop offset="1" stopColor="#3A86FF" />
+        </linearGradient>
+      </defs>
+      <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#mark-bg)" />
+      <path d="M12 94 94 12" stroke="#FFF4D6" strokeWidth="7" strokeLinecap="round" opacity=".55" />
+      <g stroke="#123A78" strokeWidth="3" strokeLinejoin="round">
+        <path d="M21 105h66c1-8-5-13-16-15l-3-10H40l-3 10c-10 2-16 7-16 15Z" fill="url(#mark-bishop)" />
+        <path d="M42 77c3-9 9-16 15-21-6-5-9-11-8-17 1-9 9-16 18-16s17 7 18 16c1 8-4 15-12 20 6 5 10 11 12 18H42Z" fill="url(#mark-bishop)" />
+        <circle cx="67" cy="20" r="8" fill="#3A86FF" />
+      </g>
+      <path d="m73 27-15 25" stroke="#FFF4D6" strokeWidth="5" strokeLinecap="round" />
+      <path d="M39 78h47" stroke="#123A78" strokeWidth="4" strokeLinecap="round" />
+      <path d="M89 28c14 5 25 15 28 27-10 8-24 12-39 8l7-14-12-11c4-5 9-8 16-10Z" fill="#F8FCFF" stroke="#277DA1" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M91 35c8 3 15 8 19 15-7 5-15 7-23 6l5-8-7-7c2-3 4-5 6-6Z" fill="#90E0EF" />
+      <path d="m79 63 8-14" stroke="#F94144" strokeWidth="4" strokeLinecap="round" />
+      <g fill="#F8FCFF" stroke="#277DA1" strokeWidth="2.5" strokeLinejoin="round">
+        <path d="m103 20 11-7-2 13Z" /><path d="m116 36 8 1-6 7Z" /><path d="m95 16 3-10 6 8Z" /><path d="m111 64 11 5-11 5Z" />
+      </g>
+      <path d="M89 21 83 11M113 27l8-5M103 71l4 10" stroke="#F94144" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 type Dir = { x: number; y: number };
 type Mover = { x: number; y: number; tx: number; ty: number; p: number; moving: boolean; dir: Dir | null };
 type Plate = Mover & { gold: boolean; life: number; rolling: boolean };
@@ -454,7 +485,10 @@ export default function BishopGame() {
   return (
     <div className="flex min-h-screen flex-col items-center bg-background px-3 py-3 text-foreground" style={{ touchAction: "none" }}>
       <header className="mb-2 flex w-full max-w-[720px] flex-wrap items-center justify-between gap-2">
-        <h1 className="font-display text-2xl text-primary">Alfil Rompeplatos</h1>
+        <div className="flex items-center gap-2">
+          <GameMark className="h-11 w-11 shrink-0 drop-shadow-sm" />
+          <h1 className="font-display text-2xl text-primary">Alfil Rompeplatos</h1>
+        </div>
         <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
           <span className="rounded-full bg-card px-3 py-1 shadow-sm">Nivel {hud.level}</span>
           <span className="rounded-full bg-card px-3 py-1 shadow-sm">⭐ {hud.score}</span>
@@ -480,7 +514,7 @@ export default function BishopGame() {
           <div className="absolute inset-0 flex items-center justify-center p-4">
             <div className="max-w-md rounded-3xl bg-card/95 p-6 text-center shadow-2xl animate-scale-in">
               {phase === "start" && (<>
-                <div className="text-5xl">♝🍽️</div>
+                <GameMark className="mx-auto h-28 w-28 drop-shadow-lg" />
                 <h2 className="mt-2 font-display text-3xl text-primary">Alfil Rompeplatos</h2>
                 <p className="mt-2 text-sm text-muted-foreground">Patina por las diagonales y rompe platos antes de que acabe el tiempo. Evita los alfiles rojos, los muros y los agujeros. ¡Los platos dorados te dan poder para embestir enemigos!</p>
                 <ul className="mt-3 space-y-1 text-left text-sm">
