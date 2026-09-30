@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep the reusable game identity as inline SVG in the game UI and its matching standalone SVG as the favicon, so the mark stays crisp at every size.
