@@ -171,6 +171,7 @@ export default function BishopGame() {
         return;
       }
       if ((k === " " || k === "enter") && (phaseRef.current === "start" || phaseRef.current === "over")) { newGame(); return; }
+      if ((k === " " || k === "enter") && phaseRef.current === "levelup") { nextLevel(); return; }
       const g = game.current;
       if (!g) return;
       if (k.startsWith("arrow") || diagKeys[k] || "wasd".includes(k)) e.preventDefault();
