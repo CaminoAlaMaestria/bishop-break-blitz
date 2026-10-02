@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep the reusable game identity as inline SVG in the game UI and its matching standalone SVG as the favicon, so the mark stays crisp at every size.
+- Level bonus codes live in src/lib/bonus.ts (checksum-signed, stored in localStorage) so other games can verify them without a backend.
