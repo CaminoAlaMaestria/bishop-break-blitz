@@ -1,5 +1,7 @@
 // @ts-nocheck -- game loop uses dense array indexing
 import { useEffect, useRef, useState } from "react";
+import { loadBonuses, makeBonus, saveBonus, type LevelBonus } from "@/lib/bonus";
+import { BonusCard } from "@/components/BonusCard";
 
 function GameMark({ className = "" }: { className?: string }) {
   return (
@@ -115,6 +117,9 @@ export default function BishopGame() {
   const [phase, setPhase] = useState<Phase>("start");
   const [hud, setHud] = useState({ score: 0, lives: 3, level: 1, time: 60, broken: 0, target: 0, combo: 1, inv: 0 });
   const [best, setBest] = useState(0);
+  const [bonuses, setBonuses] = useState<LevelBonus[]>([]);
+  const [lastBonus, setLastBonus] = useState<LevelBonus | null>(null);
+  const [showBonuses, setShowBonuses] = useState(false);
   const phaseRef = useRef<Phase>("start");
   const touchDir = useRef<Dir | null>(null);
   const game = useRef<any>(null);
@@ -123,7 +128,9 @@ export default function BishopGame() {
 
   useEffect(() => {
     setBest(Number(localStorage.getItem("alfil-best") || 0));
+    setBonuses(loadBonuses());
   }, []);
+  const nextLevel = () => { const g = game.current; if (!g) return; startLevel(g, g.level + 1); setP("playing"); };
 
   const startLevel = (g: any, level: number) => {
     const L = buildLevel(level);
@@ -267,8 +274,9 @@ export default function BishopGame() {
           if (g.broken >= g.target) {
             g.score += Math.ceil(g.time) * 5;
             tone(660, 0.2, "triangle", 0.15, 0); tone(880, 0.3, "triangle", 0.15, 0, 0.15);
+            const nb = makeBonus(g.level, g.score);
+            setLastBonus(nb); setBonuses(saveBonus(nb));
             setP("levelup");
-            setTimeout(() => { startLevel(g, g.level + 1); setP("playing"); }, 1800);
             return;
           }
         }
@@ -525,6 +533,7 @@ export default function BishopGame() {
                 </ul>
                 <button onClick={newGame} className="mt-5 rounded-full bg-primary px-8 py-3 text-lg font-bold text-primary-foreground shadow-lg hover-scale">¡Jugar!</button>
                 {best > 0 && <p className="mt-3 text-xs text-muted-foreground">Récord: {best}</p>}
+                {bonuses.length > 0 && <button onClick={() => setShowBonuses(true)} className="mt-2 rounded-full bg-secondary px-5 py-2 text-sm font-bold text-secondary-foreground">♗ Mis bonificaciones ({bonuses.length})</button>}
               </>)}
               {phase === "paused" && (<>
                 <h2 className="font-display text-3xl text-primary">Pausa</h2>
@@ -536,7 +545,9 @@ export default function BishopGame() {
               {phase === "levelup" && (<>
                 <div className="text-5xl">🎉</div>
                 <h2 className="font-display text-3xl text-primary">¡Nivel superado!</h2>
-                <p className="mt-1 text-muted-foreground">Bonus de tiempo añadido. Prepárate…</p>
+                <p className="mt-1 text-sm text-muted-foreground">Has ganado una bonificación de alfil. Escanea el QR o copia el código para canjearlo en otro juego.</p>
+                {lastBonus && <div className="mt-3"><BonusCard b={lastBonus} /></div>}
+                <button onClick={nextLevel} className="mt-4 rounded-full bg-primary px-8 py-3 text-lg font-bold text-primary-foreground shadow-lg hover-scale">Siguiente nivel</button>
               </>)}
               {phase === "over" && (<>
                 <div className="text-5xl">💥</div>
@@ -544,11 +555,23 @@ export default function BishopGame() {
                 <p className="mt-2 text-lg">Puntos: <b>{hud.score}</b> · Nivel {hud.level}</p>
                 <p className="text-sm text-muted-foreground">Récord: {best}</p>
                 <button onClick={newGame} className="mt-4 rounded-full bg-primary px-8 py-3 text-lg font-bold text-primary-foreground shadow-lg hover-scale">Otra vez</button>
+                {bonuses.length > 0 && <button onClick={() => setShowBonuses(true)} className="ml-2 mt-4 rounded-full bg-secondary px-5 py-3 text-sm font-bold text-secondary-foreground">♗ Bonificaciones</button>}
               </>)}
             </div>
           </div>
         )}
       </div>
+
+      {showBonuses && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 p-4" onClick={() => setShowBonuses(false)}>
+          <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-3xl bg-card p-5 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <h3 className="font-display text-2xl text-primary">♗ Bonificaciones de alfil</h3>
+            <p className="mb-3 text-xs text-muted-foreground">Una por nivel superado; cuanto más alto el nivel, mayor la bonificación.</p>
+            <div className="space-y-2">{bonuses.map((b) => <BonusCard key={b.level} b={b} compact />)}</div>
+            <button onClick={() => setShowBonuses(false)} className="mt-4 w-full rounded-full bg-primary py-2 font-bold text-primary-foreground">Cerrar</button>
+          </div>
+        </div>
+      )}
 
       <div className="mt-3 grid grid-cols-2 gap-3 md:hidden">
         {pad(DIRS[0], "↖")}{pad(DIRS[1], "↗")}{pad(DIRS[2], "↙")}{pad(DIRS[3], "↘")}

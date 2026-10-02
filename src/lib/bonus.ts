@@ -33,7 +33,7 @@ export function loadBonuses(): LevelBonus[] {
   try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
 }
 export function saveBonus(b: LevelBonus) {
-  const list = loadBonuses().filter((x) => x.level !== b.level || x.score >= b.score ? x.level !== b.level || true : false);
+  const list = loadBonuses();
   const prev = list.find((x) => x.level === b.level);
   const next = prev && prev.score >= b.score ? list : [...list.filter((x) => x.level !== b.level), b];
   next.sort((a, c) => a.level - c.level);
