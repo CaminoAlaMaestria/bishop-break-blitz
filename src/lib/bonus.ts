@@ -1,5 +1,6 @@
-/** Códigos de bonificación por nivel superado, canjeables en otros juegos (p. ej. Chess Cards Creator, apartado Alfil). */
-export const BONUS_VERSION = 1;
+/** Códigos de bonificación por nivel superado, canjeables en Chess Club Manager (ecosistema interclubs26, pieza Alfil). */
+export const BONUS_VERSION = 2;
+export const BONUS_APP = "interclubs26";
 const ALPHABET = "0123456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 
 function checksum(input: string) {
@@ -10,25 +11,38 @@ function checksum(input: string) {
   return out;
 }
 
-export type LevelBonus = { level: number; score: number; title: string; effect: string; code: string; qr: string; date: number };
+function randomPart(n = 4) {
+  let s = "";
+  for (let i = 0; i < n; i++) s += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+  return s;
+}
+
+export type BonusPayload = { app: string; id: string; tipo: "alfil"; fuerza: number };
+export type LevelBonus = { level: number; score: number; title: string; effect: string; code: string; qr: string; payload: BonusPayload; date: number };
 
 const TIERS = ["Bronce", "Plata", "Oro", "Platino", "Diamante", "Maestro"];
 
 export function bonusFor(level: number) {
   const tier = TIERS[Math.min(TIERS.length - 1, Math.floor((level - 1) / 2))]!;
-  const pct = 5 * level;
-  const secs = 5 * level;
-  return { title: `Alfil ${tier} · Nivel ${level}`, effect: `+${pct}% puntos en jugadas de alfil y +${secs} s de reloj.` };
+  return { title: `Alfil ${tier} · Nivel ${level}`, effect: `Fuerza ${level}: mejora los alfiles de tu club en Chess Club Manager.` };
 }
 
+/** id = ALFIL_{nivel}_{aleatorio}{checksum}: el checksum permite verificarlo sin servidor. */
 export function makeBonus(level: number, score: number): LevelBonus {
-  const base = `AL${BONUS_VERSION}N${String(level).padStart(2, "0")}P${String(score).padStart(6, "0")}`;
-  const code = (base + checksum(base)).match(/.{1,5}/g)!.join("-");
-  const data = JSON.stringify({ g: "alfil", v: BONUS_VERSION, n: level, p: score, c: checksum(base) });
-  return { level, score, ...bonusFor(level), code, qr: `https://chess-card-creator.lovable.app/canjear?alfil=${encodeURIComponent(code)}&d=${encodeURIComponent(data)}`, date: Date.now() };
+  const rnd = randomPart();
+  const base = `ALFIL_${level}_${rnd}`;
+  const id = `${base}${checksum(BONUS_APP + base)}`;
+  const payload: BonusPayload = { app: BONUS_APP, id, tipo: "alfil", fuerza: level };
+  const json = JSON.stringify(payload);
+  return { level, score, ...bonusFor(level), code: json, qr: json, payload, date: Date.now() };
 }
 
-const KEY = "alfil-bonus";
+export function verifyBonus(p: BonusPayload) {
+  const m = /^ALFIL_(\d+)_([0-9A-Z]{4})([0-9A-Z]{4})$/.exec(p.id);
+  return !!m && p.app === BONUS_APP && p.tipo === "alfil" && Number(m[1]) === p.fuerza && checksum(BONUS_APP + `ALFIL_${m[1]}_${m[2]}`) === m[3];
+}
+
+const KEY = "alfil-bonus-v2";
 export function loadBonuses(): LevelBonus[] {
   try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; }
 }
