@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Alfil Rompeplatos",
+  "short_name": "Alfil Blitz",
+  "description": "Arcade de ajedrez: mueve el alfil en diagonal, rompe platos y esquiva a los alfiles enemigos.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff5e6",
+  "theme_color": "#e2533f",
+  "categories": ["games", "education", "entertainment"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/screenshots/narrow.png", "sizes": "540x1200", "type": "image/png", "form_factor": "narrow", "label": "Pantalla de inicio en móvil" },
+    { "src": "/screenshots/wide.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Pantalla de inicio en escritorio" }
+  ]
+}
