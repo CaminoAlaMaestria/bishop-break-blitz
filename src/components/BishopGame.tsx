@@ -535,6 +535,7 @@ export default function BishopGame() {
                 <button onClick={newGame} className="mt-5 rounded-full bg-primary px-8 py-3 text-lg font-bold text-primary-foreground shadow-lg hover-scale">¡Jugar!</button>
                 {best > 0 && <p className="mt-3 text-xs text-muted-foreground">Récord: {best}</p>}
                 {bonuses.length > 0 && <button onClick={() => setShowBonuses(true)} className="mt-2 rounded-full bg-secondary px-5 py-2 text-sm font-bold text-secondary-foreground">♗ Mis bonificaciones ({bonuses.length})</button>}
+                <a href="/privacidad" className="mt-3 block text-xs text-muted-foreground underline">Política de privacidad</a>
               </>)}
               {phase === "paused" && (<>
                 <h2 className="font-display text-3xl text-primary">Pausa</h2>
