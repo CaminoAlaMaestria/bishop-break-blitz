@@ -32,7 +32,7 @@ export function makeBonus(level: number, score: number): LevelBonus {
   const rnd = randomPart();
   const base = `ALFIL_${level}_${rnd}`;
   const id = `${base}${checksum(BONUS_APP + base)}`;
-  const payload: BonusPayload = { app: BONUS_APP, id, tipo: "alfil", fuerza: level };
+  const payload: BonusPayload = { app: BONUS_APP, id, tipo: "alfil", fuerza: Math.min(5, Math.max(1, level)) };
   const json = JSON.stringify(payload);
   return { level, score, ...bonusFor(level), code: json, qr: json, payload, date: Date.now() };
 }
