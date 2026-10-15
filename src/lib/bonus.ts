@@ -32,14 +32,14 @@ export function makeBonus(level: number, score: number): LevelBonus {
   const rnd = randomPart();
   const base = `ALFIL_${level}_${rnd}`;
   const id = `${base}${checksum(BONUS_APP + base)}`;
-  const payload: BonusPayload = { app: BONUS_APP, id, tipo: "alfil", fuerza: level };
+  const payload: BonusPayload = { app: BONUS_APP, id, tipo: "alfil", fuerza: Math.min(5, Math.max(1, level)) };
   const json = JSON.stringify(payload);
   return { level, score, ...bonusFor(level), code: json, qr: json, payload, date: Date.now() };
 }
 
 export function verifyBonus(p: BonusPayload) {
   const m = /^ALFIL_(\d+)_([0-9A-Z]{4})([0-9A-Z]{4})$/.exec(p.id);
-  return !!m && p.app === BONUS_APP && p.tipo === "alfil" && Number(m[1]) === p.fuerza && checksum(BONUS_APP + `ALFIL_${m[1]}_${m[2]}`) === m[3];
+  return !!m && p.app === BONUS_APP && p.tipo === "alfil" && Math.min(5, Math.max(1, Number(m[1]))) === p.fuerza && checksum(BONUS_APP + `ALFIL_${m[1]}_${m[2]}`) === m[3];
 }
 
 const KEY = "alfil-bonus-v2";
