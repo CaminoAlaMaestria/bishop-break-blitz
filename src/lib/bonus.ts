@@ -39,7 +39,7 @@ export function makeBonus(level: number, score: number): LevelBonus {
 
 export function verifyBonus(p: BonusPayload) {
   const m = /^ALFIL_(\d+)_([0-9A-Z]{4})([0-9A-Z]{4})$/.exec(p.id);
-  return !!m && p.app === BONUS_APP && p.tipo === "alfil" && Number(m[1]) === p.fuerza && checksum(BONUS_APP + `ALFIL_${m[1]}_${m[2]}`) === m[3];
+  return !!m && p.app === BONUS_APP && p.tipo === "alfil" && Math.min(5, Math.max(1, Number(m[1]))) === p.fuerza && checksum(BONUS_APP + `ALFIL_${m[1]}_${m[2]}`) === m[3];
 }
 
 const KEY = "alfil-bonus-v2";
