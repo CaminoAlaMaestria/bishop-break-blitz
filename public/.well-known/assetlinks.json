@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.lovable.bishop_break_blitz.twa",
+      "sha256_cert_fingerprints": [
+        "19:EF:A0:EC:0E:13:3B:BB:C8:52:34:B5:04:13:DF:E5:29:81:74:99:99:E7:9F:9B:1B:18:91:57:51:41:5A:F4",
+        "27:93:D2:97:9B:52:0A:BE:03:C1:43:0F:F0:39:F8:0D:CC:3C:1F:07:59:28:08:03:51:34:64:64:8B:AF:C4:A7"
+      ]
+    }
+  }
+]
